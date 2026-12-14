@@ -6,7 +6,7 @@ A dark, quiet design system: black, white and one green, with images bringing th
 |---|---|
 | `tokens.css` | Every colour, radius, ease and spacing value, dark and light. Paste it in unchanged. |
 | `DESIGN-RULES.md` | How to use the tokens: rules, type scale, components, motion, accessibility. |
-| `PROMPT.md` | A ready-to-paste brief for an agent building a new site on this system. |
+| `PROMPT.md` | A ready-to-paste brief for an agent restyling an existing app with this system. |
 | `screenshots/` | Approved screens at 1440px and 390px, for the look words can't describe. |
 
 ## Font
