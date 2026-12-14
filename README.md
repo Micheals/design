@@ -1,13 +1,14 @@
-# Design system
+# Design system: admin dashboard
 
-A dark, quiet design system: black, white and one green, with images bringing the colour.
+A dark, quiet, dense design system for internal admin and monitoring dashboards:
+black and white, green for good, amber for problems.
 
 | File | What it is |
 |---|---|
 | `tokens.css` | Every colour, radius, ease and spacing value, dark and light. Paste it in unchanged. |
-| `DESIGN-RULES.md` | How to use the tokens: rules, type scale, components, motion, accessibility. |
+| `DESIGN-RULES.md` | How to use the tokens: layout, type, components, motion, accessibility. |
 | `PROMPT.md` | A ready-to-paste brief for an agent restyling an existing app with this system. |
-| `screenshots/` | Approved screens at 1440px and 390px, for the look words can't describe. |
+| `screenshots/` | A real admin dashboard at 1440px and 390px: an overview page and a status table. Sample values replace private data. |
 
 ## Font
 

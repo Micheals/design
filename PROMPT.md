@@ -5,6 +5,8 @@ Copy everything in the box and give it to the agent along with this repo.
 ```
 Restyle our existing internal web app using the design system in this repo
 (tokens.css, DESIGN-RULES.md, screenshots/). This is a visual refresh only.
+The screenshots are an admin dashboard from another product: copy its look,
+layout and components, not its content.
 
 The app: an internal tool for our Oracle database engineering team. Dashboards for
 database health, RMAN backups, Active Data Guard sync and GoldenGate replication, plus
@@ -22,31 +24,34 @@ How to work:
    map it to Tailwind v4 and shadcn/ui.
 2. Restyle ONE page first: the main dashboard. Screenshot it at 1440px and 390px in
    both themes, show me, and wait for my OK.
-3. After my OK, restyle the shared parts (navigation, header, buttons, tables, forms,
-   cards), then the remaining pages one at a time.
-4. For each page, tell me which button you made the main action, so I can correct it.
+3. After my OK, restyle the shared parts (sidebar/navigation, header, buttons, tables,
+   forms, panels), then the remaining pages one at a time.
+4. For each page, tell me which button (if any) you made the main action.
 
-Design rules:
-1. Use only tokens.css role variables (--bg, --surface, --ink, --muted, --btn, --open,
-   --warn, --error, etc.). Remove the old theme's colours; no raw colour values left.
-2. Dark is default; light must work via <html data-theme="light">.
-3. Instrument Sans for all interface text. Exception: SQL, shell commands, script
-   output and logs use the system monospace stack (ui-monospace, SFMono-Regular,
-   Menlo, monospace). No other fonts, no all-caps, no eyebrow labels above headings.
-4. At most one main button per screen, filled with var(--btn). Everything else is a
-   dark pill with a 1px --field-edge outline.
-5. Status colours: green = healthy / in sync / succeeded, amber = lag or warning,
-   red = down / failed. Always pair the colour with a word, never colour alone.
-   No purple, no gradients, no orange on black.
-6. Cards: 16px radius, flat --surface, no border, no shadow. Sheets and dialogs 24px.
-   Buttons, fields, tabs, chips are pills.
-7. Desktop first at 1440px; must still work at 390px. No sideways page scroll (wide
-   tables scroll inside their own box). Tap targets 44px minimum.
-8. Hover effects only inside @media (hover: hover) and (pointer: fine). Buttons scale
-   to 0.97 on press. UI motion under 200ms with --ease-out.
+Design rules (full detail in DESIGN-RULES.md):
+1. Use only tokens.css role variables (--bg, --surface, --surface-2, --rule, --ink,
+   --muted, --open, --warn, --error, etc.). Remove the old theme's colours.
+2. Dark is default; light must work via data-theme="light".
+3. Instrument Sans for all interface text, 15px body. SQL, commands, script output and
+   logs use the system monospace stack (ui-monospace, SFMono-Regular, Menlo, monospace).
+   No other fonts, no all-caps, no eyebrow labels above headings.
+4. Colour means status only: green = healthy / in sync / succeeded, amber = lag,
+   warning, failing, and risky actions; grey = off. Red only for form error messages.
+   Always pair a colour with a word. No purple, no gradients, no orange on black.
+5. At most one main button per screen (--ink fill, --bg text). Other buttons are
+   --surface-2 filled pills with no outline.
+6. Panels: --surface, 18px corners, 1px inset --rule outline, no drop shadow, 12px apart.
+   Buttons, chips and segmented switches are pills; inputs and search are 10px corners.
+7. Layout like the screenshots: 232px sidebar with grouped nav on desktop, a scrolling
+   top nav on phones; page title 28px bold; stat tiles, panels, tables with 12px muted
+   headers and 1px row lines; problems sorted first; every reading shows when it was
+   last checked.
+8. Numbers use tabular-nums and right-align in tables.
+9. Hover effects only inside @media (hover: hover) and (pointer: fine). Buttons scale to
+   0.97 on press. UI motion under 250ms with --ease-out; side drawers 360ms.
    prefers-reduced-motion: no movement.
-9. Visible 2px focus ring (--focus) on every control. Text contrast 4.5:1 minimum.
-10. Don't rewrite labels or copy unless I ask. Only fix all-caps text.
+10. Visible 2px focus ring (--focus). Text contrast 4.5:1. 44px tap targets on touch.
+11. Don't rewrite labels or copy unless I ask. Only fix all-caps text.
 
 When done, screenshot every page at 390px and 1440px in both themes, and list anywhere
 you broke a rule above and why.
