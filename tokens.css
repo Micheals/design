@@ -1,0 +1,119 @@
+/*
+ * Skip the Cover design tokens.
+ * Source of truth for colour, type, radius, motion. Values match the approved mockups
+ * (design/mockups/landing-v4, app-v3). Rules for using them live in /DESIGN.md.
+ *
+ * Dark is the default theme. Light applies with <html data-theme="light">.
+ * Every colour here is a role, not a paint: use the role that matches the job.
+ */
+
+:root {
+  /* surfaces */
+  --bg: oklch(13% 0.004 270);          /* page background */
+  --surface: oklch(18% 0.005 270);     /* cards, panels, tab bar, menus */
+  --surface-2: oklch(22% 0.005 270);   /* hover fill, meter track, image placeholders */
+  --rule: oklch(30% 0.006 270);        /* dividers, quiet outlines */
+
+  /* text */
+  --ink: oklch(97% 0.005 95);          /* main text, icons, active tab fill */
+  --muted: oklch(74% 0.006 270);       /* secondary text, timestamps, hints */
+
+  /* actions */
+  --btn: oklch(97% 0.005 95);          /* the ONE main action on a page (white) */
+  --btn-ink: oklch(15% 0.004 270);     /* text on --btn */
+  --field: oklch(17% 0.005 270);       /* input fill */
+  --field-edge: oklch(46% 0.006 270);  /* input and outline-button edge */
+  --focus: oklch(97% 0.005 95);        /* focus ring */
+
+  /* status */
+  --open: oklch(80% 0.12 155);         /* live / watching / tickets available / in your account (green) */
+  --warn: oklch(80% 0.13 75);          /* organizer page down, needs attention (amber) */
+  --error: oklch(72% 0.15 25);         /* errors, Sign out, destructive (red) */
+
+  /* landing only: the paper-strip look is retired; kept for old mockups */
+  --strip: oklch(97% 0.006 95);
+  --strip-ink: oklch(15% 0.004 270);
+
+  /* overlays */
+  --scrim: oklch(10% 0.004 270 / 0.55); /* behind sheets and over dimmed flyers */
+
+  /* type: one family, Instrument Sans (Google Fonts, free) */
+  --font: 'Instrument Sans', system-ui, sans-serif;
+
+  /* shape */
+  --radius-card: 16px;    /* every card, tile, panel, flyer */
+  --radius-sheet: 24px;   /* bottom sheets, dialogs, big panels */
+  --radius-pill: 999px;   /* buttons, fields, tabs, chips, switches */
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* enter, press, hover */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* things moving across the screen */
+
+  /* layout */
+  --gutter: 16px;          /* page side padding on phones; 32px from 720px up */
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: oklch(96% 0.006 95);
+  --surface: oklch(99% 0.004 95);
+  --surface-2: oklch(92% 0.006 95);
+  --rule: oklch(84% 0.006 95);
+  --ink: oklch(16% 0.004 270);
+  --muted: oklch(42% 0.006 270);
+  --btn: oklch(16% 0.004 270);
+  --btn-ink: oklch(97% 0.005 95);
+  --field: oklch(99% 0.004 95);
+  --field-edge: oklch(52% 0.006 270);
+  --focus: oklch(16% 0.004 270);
+  --open: oklch(46% 0.12 155);
+  --warn: oklch(55% 0.13 70);
+  --error: oklch(52% 0.17 25);
+  --strip: oklch(16% 0.004 270);
+  --strip-ink: oklch(97% 0.006 95);
+  --scrim: oklch(10% 0.004 270 / 0.45);
+  color-scheme: light;
+}
+
+@media (min-width: 720px) {
+  :root { --gutter: 32px; }
+}
+
+/*
+ * Tailwind v4: map the roles so classes like bg-surface, text-muted, rounded-card work.
+ * Paste into the app's main CSS after importing this file.
+ *
+ * @theme inline {
+ *   --color-bg: var(--bg);
+ *   --color-surface: var(--surface);
+ *   --color-surface-2: var(--surface-2);
+ *   --color-rule: var(--rule);
+ *   --color-ink: var(--ink);
+ *   --color-muted: var(--muted);
+ *   --color-btn: var(--btn);
+ *   --color-btn-ink: var(--btn-ink);
+ *   --color-field: var(--field);
+ *   --color-field-edge: var(--field-edge);
+ *   --color-open: var(--open);
+ *   --color-warn: var(--warn);
+ *   --color-error: var(--error);
+ *   --font-sans: var(--font);
+ *   --radius-card: var(--radius-card);
+ *   --radius-sheet: var(--radius-sheet);
+ *   --ease-out: var(--ease-out);
+ *   --ease-in-out: var(--ease-in-out);
+ * }
+ *
+ * shadcn/ui: point its variables at these roles
+ *   --background: var(--bg);  --foreground: var(--ink);
+ *   --card: var(--surface);   --card-foreground: var(--ink);
+ *   --popover: var(--surface); --popover-foreground: var(--ink);
+ *   --primary: var(--btn);    --primary-foreground: var(--btn-ink);
+ *   --secondary: var(--surface-2); --secondary-foreground: var(--ink);
+ *   --muted: var(--surface-2); --muted-foreground: var(--muted);
+ *   --accent: var(--surface-2); --accent-foreground: var(--ink);
+ *   --destructive: var(--error);
+ *   --border: var(--rule);    --input: var(--field-edge);  --ring: var(--focus);
+ *   --radius: 16px;
+ */
